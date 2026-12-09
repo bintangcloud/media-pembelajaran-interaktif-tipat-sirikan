@@ -26,7 +26,7 @@ Aplikasi ini memiliki **2 modul lengkap** yang dapat diakses secara fleksibel:
 - **Akses Langsung:** Tersedia tombol *switcher* pada navigasi dan berkas tersendiri di `klakat.html`.
 - **Laboratorium 3D:** Model 3D anyaman bilah bambu (*tiing*) dengan **kisi persegi $4 \times 4$ (16 kotak rongga)**, bingkai penjepit ganda di 4 sisi, serta **2 bilah diagonal menyilang (pola X)** di titik tengah sebagai penguat dan pengunci anyaman.
 - **Filosofi Luhur:** Nilai ketelitian dan keteraturan kisi bujur sangkar, makna saling menguatkan pada persilangan X, serta keteladanan pohon bambu (hidup berumpun/gotong royong, lentur, dan rendah hati).
-- **Tutorial 6 Langkah:** Dari *nyebit* dan *nyisip tiing*, menyusun 3 bilah tegak & 3 mendatar, memasang bingkai penjepit luar (kisi $4 \times 4$), menyelipkan 2 bilah silang X di tengah, merapatkan persilangan, hingga merapikan ujung bilah.
+- **Tutorial 6 Langkah:** Dari *nyebit* dan *nyisip tiing*, membuat silang **X** terlebih dahulu, menaruh **1 bilah bambu horizontal di belakang silang X**, membuat kotak-kotak kisi $4 \times 4$, memasang bingkai penjepit luar, hingga merapikan ujung bilah.
 - **Fitur Lengkap:** Puzzle tahapan bambu, kuis interaktif, sertifikat pengrajin cilik A4 Landscape, dan LKPD A4 Portrait yang siap cetak langsung di Halaman 1.
 
 ---

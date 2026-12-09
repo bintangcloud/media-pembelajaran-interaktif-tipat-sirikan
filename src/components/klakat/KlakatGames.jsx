@@ -13,12 +13,12 @@ import {
 import { sound } from '../../utils/sound';
 
 export default function KlakatGames({ setActiveTab, setQuizPassedScore }) {
-  // Game 1: Timeline Puzzle
+  // Game 1: Timeline Puzzle (Silang X -> 1 Bambu Horizontal Belakang -> Kotak-Kotak)
   const initialPuzzleItems = [
-    { id: 3, text: 'Pasang bingkai penjepit luar di keempat sisi (kisi 4x4)' },
+    { id: 3, text: 'Taruh 1 bilah bambu horizontal tepat di belakang silang X' },
     { id: 1, text: 'Belah dan serut bilah bambu hingga halus dan bersih' },
-    { id: 4, text: 'Selipkan 2 bilah diagonal membentuk silang X di tengah' },
-    { id: 2, text: 'Susun 3 bilah tegak dan 3 bilah mendatar secara selang-seling' }
+    { id: 4, text: 'Buat kotak-kotak kisi anyaman 4x4 & kunci bingkai luarnya' },
+    { id: 2, text: 'Buat tanda silang (X) terlebih dahulu dengan 2 bilah bambu' }
   ];
 
   const [puzzleItems, setPuzzleItems] = useState(initialPuzzleItems);
@@ -95,14 +95,14 @@ export default function KlakatGames({ setActiveTab, setQuizPassedScore }) {
       explanation: 'Hebat! Kisi-kisi Klakat tersusun dari 5 bilah tegak dan 5 bilah mendatar yang membentuk 16 kotak rongga persegi (4x4).'
     },
     {
-      question: 'Apa fungsi 2 bilah bambu panjang yang dipasang menyilang (pola X) di bagian tengah Klakat?',
+      question: 'Apa langkah awal setelah menyiapkan bilah bambu halus saat mulai menganyam Klakat?',
       options: [
-        'Mengunci dan memperkuat kerangka klakat agar kokoh serta tidak miring',
-        'Hanya sebagai hiasan warna-warni sementara',
-        'Sebagai pegangan saat memotong bambu'
+        'Membuat tanda silang (X) dulu, lalu menaruh 1 bilah horizontal di belakangnya',
+        'Langsung memotong bambu menjadi kepingan kecil',
+        'Mengikat semua bambu menjadi satu bundelan bulat'
       ],
       correct: 0,
-      explanation: 'Luar biasa! 2 bilah diagonal yang membentuk huruf X di titik tengah menjadi pengunci utama agar klakat kokoh dan simetris.'
+      explanation: 'Luar biasa! Cara membuat Klakat dimulai dengan menyilangkan 2 bilah membentuk X, menaruh 1 bambu horizontal di belakang silang X, barulah menyusun kotak-kotaknya.'
     },
     {
       question: 'Pelajaran budi pekerti apa yang bisa kita teladani dari pohon bambu di lingkungan sekolah?',

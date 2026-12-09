@@ -56,10 +56,10 @@ export default function KlakatViewer3D() {
     },
     {
       id: 'titik-pusat',
-      title: 'Titik Pertemuan Pusat',
-      part: 'Pusat Keseimbangan',
-      desc: 'Titik bertemunya bilah tegak tengah, bilah mendatar tengah, dan dua bilah silang X secara bersamaan di tengah-tengah klakat.',
-      pos: [0, 0, 0.15],
+      title: '1 Bilah Horizontal Belakang Silang X',
+      part: 'Penyangga Pusat',
+      desc: 'Setelah silang X dibuat, diletakkan 1 bilah bambu mendatar tepat di belakang titik pusat silang X sebagai penyangga utama sebelum menyusun kotak-kotak kisi di sekelilingnya.',
+      pos: [0, 0, -0.15],
       badgeColor: 'bg-rose-600 text-white',
     },
     {
@@ -320,22 +320,21 @@ export default function KlakatViewer3D() {
 
     innerCoords.forEach((cy, idx) => {
       const sign = idx % 2 === 0 ? -1 : 1;
-      // Center horizontal slat sits slightly forward at center, just like in the photo
-      const zBias = idx === 1 ? 0.03 : 0.01;
-      createWovenSlat(innerLength, slatW, slatT, 0, cy, zBias + explodeZ * 0.25, 0, sign, waveFreq);
+      // Center horizontal bamboo sits directly BEHIND (-z) the X cross
+      const zBias = idx === 1 ? -0.055 - explodeZ * 0.35 : 0.01 + explodeZ * 0.25;
+      createWovenSlat(innerLength, slatW, slatT, 0, cy, zBias, 0, idx === 1 ? 0 : sign, waveFreq);
     });
 
     // -------------------------------------------------------------
-    // 3. TWO LONG DIAGONAL SLATS FORMING BIG "X" THROUGH THE CENTER
-    // Matches the exact photo: extends past the inner 2x2 intersections into the corner cells
+    // 3. TWO LONG DIAGONAL SLATS FORMING BIG "X" IN FRONT OF CENTER HORIZONTAL SLAT
     // -------------------------------------------------------------
     const diagLen = 3.95;
 
     // Diagonal 1: Top-Left (-x, +y) to Bottom-Right (+x, -y) -> rotZ = -PI/4
-    createWovenSlat(diagLen, slatW * 1.05, slatT, 0, 0, -0.04 - explodeZ * 0.65, -Math.PI / 4, 0.5, waveFreq * 0.7, diagMat);
+    createWovenSlat(diagLen, slatW * 1.05, slatT, 0, 0, 0.02 + explodeZ * 0.65, -Math.PI / 4, 0.4, waveFreq * 0.7, diagMat);
 
     // Diagonal 2: Bottom-Left (-x, -y) to Top-Right (+x, +y) -> rotZ = +PI/4
-    createWovenSlat(diagLen, slatW * 1.05, slatT, 0, 0, 0.005 + explodeZ * 0.65, Math.PI / 4, -0.5, waveFreq * 0.7, diagMat);
+    createWovenSlat(diagLen, slatW * 1.05, slatT, 0, 0, 0.065 + explodeZ * 0.95, Math.PI / 4, -0.4, waveFreq * 0.7, diagMat);
   };
 
   useEffect(() => {

@@ -68,11 +68,11 @@ Modul kriya anyaman bambu ini dirancang ramah anak untuk seluruh jenjang SD:
    * Menjelaskan nilai kebersamaan pohon bambu dan makna pengunci silang X.
 2. **Praktik Menganyam Bambu Terbimbing (35 Menit):**
    * **Langkah 1:** Membagikan bilah bambu yang telah diserut halus (*sukla*).
-   * **Langkah 2:** Menyusun 3 bilah tegak dan 3 bilah mendatar secara selang-seling (*atas - bawah - atas*).
-   * **Langkah 3:** Memasang bingkai penjepit ganda di keempat sisi luar hingga terbentuk kisi $4 \times 4$ (16 kotak rongga).
-   * **Langkah 4:** Menyelipkan 2 bilah bambu panjang secara menyilang (pola X) tepat melewati titik pusat klakat.
-   * **Langkah 5:** Menekan dan merapatkan titik-titik persilangan agar kerangka anyaman kokoh.
-   * **Langkah 6:** Merapikan ujung taji bilah bambu di sekeliling bingkai.
+   * **Langkah 2:** Membuat tanda silang (**X**) terlebih dahulu menggunakan 2 bilah bambu sebagai pondasi awal.
+   * **Langkah 3:** Menaruh **1 bilah bambu horizontal** tepat di **belakang** titik tengah silang X tersebut sebagai penyangga pusat.
+   * **Langkah 4:** Membuat **kotak-kotak kisi anyaman** dengan menyelipkan bilah tegak dan mendatar lainnya secara selang-seling mengelilingi silang X.
+   * **Langkah 5:** Memasang bingkai penjepit ganda di keempat sisi luar hingga terbentuk kisi $4 \times 4$ (16 kotak rongga) yang kokoh.
+   * **Langkah 6:** Merapatkan seluruh persilangan dan merapikan ujung taji bilah bambu di sekeliling bingkai.
 
 ### Tahap 3: Penutup, Games, & Apresiasi (15 Menit)
 1. Siswa menyelesaikan tantangan puzzle urutan langkah dan kuis budaya pada menu **"🎮 Main & Kuis"**.

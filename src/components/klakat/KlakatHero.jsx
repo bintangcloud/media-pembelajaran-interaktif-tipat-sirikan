@@ -16,7 +16,7 @@ import { sound, speakText, stopSpeech } from '../../utils/sound';
 export default function KlakatHero({ setActiveTab }) {
   const [isSpeaking, setIsSpeaking] = useState(false);
 
-  const greeting = "Halo adik-adik hebat kelas 1 sampai 6 SD! Kenalkan, ini media ajar Klakat khas Bali. Klakat ini dibuat dari bilah-bilah bambu yang dianyam rapi membentuk kotak kisi empat kali empat, lalu dikunci dengan dua bilah silang huruf X di bagian tengahnya. Yuk, kita pelajari bersama!";
+  const greeting = "Halo adik-adik hebat kelas 1 sampai 6 SD! Kenalkan, ini media ajar Klakat khas Bali. Cara membuatnya unik: kita buat tanda silang huruf X dulu dari dua bilah bambu, lalu taruh satu bambu horizontal di belakang silang itu, barulah kita anyam kotak-kotaknya menjadi kisi empat kali empat. Yuk, kita pelajari bersama!";
 
   const handleSpeak = () => {
     sound.playPop();
@@ -146,17 +146,19 @@ export default function KlakatHero({ setActiveTab }) {
               {/* Graphic Icon Representation of Klakat (5x5 slats = 4x4 grid + big X cross) */}
               <div className="w-44 h-44 relative flex items-center justify-center">
                 <svg viewBox="0 0 160 160" className="w-full h-full drop-shadow-xl animate-float">
-                  {/* 2 Big Diagonal X Slats crossing through center */}
+                  {/* Center Horizontal Slat placed BEHIND the X cross */}
+                  <line x1="22" y1="80" x2="138" y2="80" stroke="#e6cc99" strokeWidth="4.5" />
+
+                  {/* 2 Big Diagonal X Slats crossing in front of center horizontal */}
                   <line x1="36" y1="36" x2="124" y2="124" stroke="#fde68a" strokeWidth="5" strokeLinecap="round" />
                   <line x1="124" y1="36" x2="36" y2="124" stroke="#fde68a" strokeWidth="5" strokeLinecap="round" />
 
-                  {/* Inner 3 Vertical & 3 Horizontal Slats */}
+                  {/* Remaining Inner Slats forming the 4x4 squares */}
                   <line x1="54" y1="22" x2="54" y2="138" stroke="#d4b483" strokeWidth="4" />
                   <line x1="80" y1="22" x2="80" y2="138" stroke="#d4b483" strokeWidth="4" />
                   <line x1="106" y1="22" x2="106" y2="138" stroke="#d4b483" strokeWidth="4" />
 
                   <line x1="22" y1="54" x2="138" y2="54" stroke="#e6cc99" strokeWidth="4" />
-                  <line x1="22" y1="80" x2="138" y2="80" stroke="#e6cc99" strokeWidth="4.5" />
                   <line x1="22" y1="106" x2="138" y2="106" stroke="#e6cc99" strokeWidth="4" />
 
                   {/* Outer Border Frame (Double Clamped with slight tips) */}

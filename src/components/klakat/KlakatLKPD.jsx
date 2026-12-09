@@ -131,16 +131,18 @@ export default function KlakatLKPD() {
               <div className="col-span-6 flex justify-center">
                 <div className="w-48 h-48 relative">
                   <svg viewBox="0 0 160 160" className="w-full h-full drop-shadow">
+                    {/* 1 Center Horizontal Slat placed BEHIND the X cross */}
+                    <line x1="22" y1="80" x2="138" y2="80" stroke="#d4b483" strokeWidth="4" />
+
                     {/* 2 Big Diagonal X Slats */}
                     <line x1="38" y1="38" x2="122" y2="122" stroke="#eab308" strokeWidth="5" strokeLinecap="round" />
                     <line x1="122" y1="38" x2="38" y2="122" stroke="#eab308" strokeWidth="5" strokeLinecap="round" />
 
-                    {/* 3 Inner Vertical & 3 Inner Horizontal Slats */}
+                    {/* Remaining Inner Slats forming the 4x4 grid */}
                     <line x1="54" y1="22" x2="54" y2="138" stroke="#c8ab76" strokeWidth="3.5" />
                     <line x1="80" y1="22" x2="80" y2="138" stroke="#c8ab76" strokeWidth="3.5" />
                     <line x1="106" y1="22" x2="106" y2="138" stroke="#c8ab76" strokeWidth="3.5" />
                     <line x1="22" y1="54" x2="138" y2="54" stroke="#d4b483" strokeWidth="3.5" />
-                    <line x1="22" y1="80" x2="138" y2="80" stroke="#d4b483" strokeWidth="4" />
                     <line x1="22" y1="106" x2="138" y2="106" stroke="#d4b483" strokeWidth="3.5" />
 
                     {/* Outer Clamped Frame */}
