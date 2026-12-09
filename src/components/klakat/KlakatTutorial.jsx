@@ -5,10 +5,7 @@ import {
   ChevronRight, 
   Volume2, 
   Sparkles, 
-  CheckCircle2, 
-  Lightbulb, 
-  RotateCcw,
-  Trees
+  Lightbulb 
 } from 'lucide-react';
 import { sound, speakText, stopSpeech } from '../../utils/sound';
 
@@ -21,142 +18,145 @@ export default function KlakatTutorial({ setActiveTab }) {
       step: 1,
       title: 'Pilih & Serut Bilah Bambu (Nyebit & Nyisip)',
       subtitle: 'Persiapan Bilah Bambu yang Halus dan Sukla',
-      desc: 'Pilih bambu yang masih bersih dan baru (sukla). Potong dengan panjang satu jengkal orang dewasa (±15-18 cm). Belah bambu menjadi bilah-bilah tipis dengan lebar sekitar 1 cm dan serut kedua sisinya hingga halus agar aman dipegang.',
-      teacherTip: 'Untuk siswa kelas 1-3 SD, kakak fasilitator GenBI menyiapkan bilah bambu yang sudah diserut halus terlebih dahulu agar jari-jari anak tidak tertusuk serat bambu.',
+      desc: 'Pilih bambu yang bersih dan baru (sukla), potong sepanjang ±15-18 cm. Belah bambu menjadi bilah-bilah tipis seragam (sekitar 14-16 bilah) lalu serut kedua sisinya hingga halus agar aman dan lentur saat dianyam.',
+      teacherTip: 'Untuk siswa kelas 1-3 SD, kakak fasilitator GenBI menyiapkan bilah bambu yang sudah diserut halus terlebih dahulu agar jari-jari anak aman dan tidak tertusuk serat bambu.',
       audioText: 'Langkah pertama: Siapkan bilah-bilah bambu yang sudah dipotong rapi dan diserut halus. Pastikan bilah bambu bersih dan lentur ya adik-adik.',
       svg: (
         <svg viewBox="0 0 200 200" className="w-full h-full drop-shadow-md">
-          {/* Potongan bambu utuh */}
-          <rect x="25" y="70" width="40" height="70" rx="4" fill="#a3e635" stroke="#4d7c0f" strokeWidth="2.5" />
-          <line x1="25" y1="95" x2="65" y2="95" stroke="#3f6212" strokeWidth="2" />
-          {/* Panah panah bilah diserut */}
-          <path d="M 75 105 L 95 105" stroke="#d97706" strokeWidth="3" markerEnd="url(#arrow)" />
-          {/* Bilah-bilah bambu tipis terserut */}
-          <rect x="110" y="55" width="65" height="10" rx="2" fill="#fde68a" stroke="#ca8a04" strokeWidth="1.5" />
-          <rect x="110" y="75" width="65" height="10" rx="2" fill="#fef08a" stroke="#ca8a04" strokeWidth="1.5" />
-          <rect x="110" y="95" width="65" height="10" rx="2" fill="#fde68a" stroke="#ca8a04" strokeWidth="1.5" />
-          <rect x="110" y="115" width="65" height="10" rx="2" fill="#fef08a" stroke="#ca8a04" strokeWidth="1.5" />
-          <text x="100" y="180" fill="#475569" fontSize="11" fontWeight="bold" textAnchor="middle">Bilah Bambu Diserut Halus</text>
+          <rect x="25" y="65" width="38" height="72" rx="4" fill="#a3e635" stroke="#4d7c0f" strokeWidth="2.5" />
+          <line x1="25" y1="95" x2="63" y2="95" stroke="#3f6212" strokeWidth="2" />
+          <path d="M 73 102 L 96 102" stroke="#d97706" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M 90 96 L 97 102 L 90 108" fill="none" stroke="#d97706" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="108" y="50" width="68" height="10" rx="2" fill="#efe2c2" stroke="#b08d57" strokeWidth="1.5" />
+          <rect x="108" y="70" width="68" height="10" rx="2" fill="#e5d2a4" stroke="#b08d57" strokeWidth="1.5" />
+          <rect x="108" y="90" width="68" height="10" rx="2" fill="#efe2c2" stroke="#b08d57" strokeWidth="1.5" />
+          <rect x="108" y="110" width="68" height="10" rx="2" fill="#e5d2a4" stroke="#b08d57" strokeWidth="1.5" />
+          <rect x="108" y="130" width="68" height="10" rx="2" fill="#efe2c2" stroke="#b08d57" strokeWidth="1.5" />
+          <text x="100" y="182" fill="#475569" fontSize="11" fontWeight="bold" textAnchor="middle">Bilah Bambu Diserut Halus</text>
         </svg>
       )
     },
     {
       step: 2,
-      title: 'Susun Bingkai Bujur Sangkar Luar',
-      subtitle: 'Membentuk Fondasi 4 Sisi Persegi',
-      desc: 'Susun 4 bilah bambu membentuk bingkai persegi bujur sangkar (2 bilah horizontal di atas-bawah dan 2 bilah vertikal di kiri-kanan). Sisakan sedikit ujung bilah di tiap sudut sekitar 1.5 cm sebagai ciri khas kriya Bali.',
-      teacherTip: 'Bimbing siswa menggunakan penggaris atau pola siku agar keempat sudut bingkai membentuk sudut siku 90 derajat yang rapi dan simetris.',
-      audioText: 'Langkah kedua: Susun empat bilah bambu membentuk bingkai kotak bujur sangkar. Jangan lupa sisakan sedikit ujung bilah di tiap sudutnya.',
+      title: 'Susun 3 Bilah Tegak & 3 Bilah Mendatar',
+      subtitle: 'Membuat Anyaman Kisi-Kisi Bagian Dalam',
+      desc: 'Letakkan 3 bilah bambu secara tegak (vertikal) dengan jarak sejajar. Lalu anyamkan 3 bilah mendatar (horizontal) secara selang-seling (atas - bawah - atas) melintasi 3 bilah tegak tersebut.',
+      teacherTip: 'Ajak siswa meraba pola selang-seling "atas - bawah - atas" agar kisi-kisi bagian dalam saling mengunci dan tidak mudah bergeser.',
+      audioText: 'Langkah kedua: Susun tiga bilah bambu tegak sejajar, lalu anyam tiga bilah mendatar secara selang-seling atas, bawah, atas.',
       svg: (
         <svg viewBox="0 0 200 200" className="w-full h-full drop-shadow-md">
-          {/* Bingkai Luar dengan taji ujung */}
-          <line x1="25" y1="50" x2="175" y2="50" stroke="#d4b483" strokeWidth="9" strokeLinecap="square" />
-          <line x1="25" y1="150" x2="175" y2="150" stroke="#d4b483" strokeWidth="9" strokeLinecap="square" />
-          <line x1="50" y1="25" x2="50" y2="175" stroke="#b08d57" strokeWidth="9" strokeLinecap="square" />
-          <line x1="150" y1="25" x2="150" y2="175" stroke="#b08d57" strokeWidth="9" strokeLinecap="square" />
-          <text x="100" y="190" fill="#475569" fontSize="11" fontWeight="bold" textAnchor="middle">Bingkai Bujur Sangkar Dasar</text>
+          {/* 3 Bilah Tegak */}
+          <line x1="68" y1="32" x2="68" y2="162" stroke="#c8ab76" strokeWidth="7" />
+          <line x1="100" y1="32" x2="100" y2="162" stroke="#c8ab76" strokeWidth="7" />
+          <line x1="132" y1="32" x2="132" y2="162" stroke="#c8ab76" strokeWidth="7" />
+          {/* 3 Bilah Mendatar */}
+          <line x1="35" y1="65" x2="165" y2="65" stroke="#e2cc9c" strokeWidth="7" />
+          <line x1="35" y1="97" x2="165" y2="97" stroke="#e2cc9c" strokeWidth="7" />
+          <line x1="35" y1="129" x2="165" y2="129" stroke="#e2cc9c" strokeWidth="7" />
+          <text x="100" y="185" fill="#475569" fontSize="11" fontWeight="bold" textAnchor="middle">Anyaman 3x3 Bilah Dalam</text>
         </svg>
       )
     },
     {
       step: 3,
-      title: 'Pasang Kisi-kisi Vertikal & Horisontal',
-      subtitle: 'Membagi Ruang Menjadi Kotak Kisi-Kisi',
-      desc: 'Selipkan 2 bilah bambu vertikal dan 2 bilah horizontal di bagian dalam secara bersilangan (atas-bawah). Sisakan area tengah yang cukup longgar untuk nantinya dibuat lubang segi delapan.',
-      teacherTip: 'Ingatkan rumus anyaman dasar: "Atas - Bawah - Atas" saat menyelipkan bilah bambu horizontal ke bilah vertikal.',
-      audioText: 'Langkah ketiga: Selipkan bilah kisi-kisi mendatar dan tegak secara selang-seling di bagian dalam bingkai.',
+      title: 'Pasang Bingkai Penjepit Luar (4 Sisi)',
+      subtitle: 'Membentuk 16 Kotak Rongga (Kisi 4x4)',
+      desc: 'Jepit seluruh ujung kisi-kisi di keempat tepinya (atas, bawah, kiri, dan kanan) menggunakan bilah bingkai luar ganda. Sekarang terbentuk 5 baris x 5 kolom bilah yang menghasilkan 16 kotak rongga persegi (4x4)!',
+      teacherTip: 'Bantu siswa mengecek agar keempat sudut bingkai membentuk sudut siku 90 derajat yang simetris.',
+      audioText: 'Langkah ketiga: Pasang bingkai penjepit di keempat sisi luar hingga terbentuk kotak persegi rapi dengan enam belas rongga.',
       svg: (
         <svg viewBox="0 0 200 200" className="w-full h-full drop-shadow-md">
-          {/* Bingkai Luar */}
-          <rect x="45" y="45" width="110" height="110" fill="none" stroke="#d4b483" strokeWidth="8" />
-          {/* 2 Vertikal dalam */}
-          <line x1="80" y1="35" x2="80" y2="165" stroke="#b08d57" strokeWidth="6" />
-          <line x1="120" y1="35" x2="120" y2="165" stroke="#b08d57" strokeWidth="6" />
-          {/* 2 Horisontal dalam */}
-          <line x1="35" y1="80" x2="165" y2="80" stroke="#d4b483" strokeWidth="6" />
-          <line x1="35" y1="120" x2="165" y2="120" stroke="#d4b483" strokeWidth="6" />
-          <text x="100" y="190" fill="#475569" fontSize="11" fontWeight="bold" textAnchor="middle">Kisi-Kisi Silang Terpasang</text>
+          {/* 3 Bilah Dalam */}
+          <line x1="68" y1="32" x2="68" y2="164" stroke="#c8ab76" strokeWidth="5.5" />
+          <line x1="100" y1="32" x2="100" y2="164" stroke="#c8ab76" strokeWidth="5.5" />
+          <line x1="132" y1="32" x2="132" y2="164" stroke="#c8ab76" strokeWidth="5.5" />
+          <line x1="34" y1="66" x2="166" y2="66" stroke="#e2cc9c" strokeWidth="5.5" />
+          <line x1="34" y1="98" x2="166" y2="98" stroke="#e2cc9c" strokeWidth="5.5" />
+          <line x1="34" y1="130" x2="166" y2="130" stroke="#e2cc9c" strokeWidth="5.5" />
+          {/* Bingkai Penjepit Luar 4 Sisi */}
+          <line x1="25" y1="36" x2="175" y2="36" stroke="#b45309" strokeWidth="7.5" strokeLinecap="square" />
+          <line x1="25" y1="160" x2="175" y2="160" stroke="#b45309" strokeWidth="7.5" strokeLinecap="square" />
+          <line x1="36" y1="25" x2="36" y2="171" stroke="#d97706" strokeWidth="7.5" strokeLinecap="square" />
+          <line x1="164" y1="25" x2="164" y2="171" stroke="#d97706" strokeWidth="7.5" strokeLinecap="square" />
+          <text x="100" y="190" fill="#475569" fontSize="11" fontWeight="bold" textAnchor="middle">Bingkai Penjepit (Kisi 4x4)</text>
         </svg>
       )
     },
     {
       step: 4,
-      title: 'Pasang 4 Bilah Diagonal (Mata Sudamala)',
-      subtitle: 'Membentuk Lubang Segi Delapan di Tengah',
-      desc: 'Inilah langkah kunci Klakat Sudamala Wadon! Pasang 4 bilah serong (diagonal) di keempat kuadran sudut. Keempat bilah serong ini memotong sudut dalam dan secara ajaib membentuk lubang segi delapan terbuka di tengah!',
-      teacherTip: 'Ajak siswa menghitung 8 sisi pada lubang tengah: 1, 2, 3, 4, 5, 6, 7, 8! Inilah simbol Asta Aiswarya dan Dewata Nawa Sanga.',
-      audioText: 'Langkah keempat: Pasang empat bilah diagonal di tiap sudut. Lihat adik-adik, di tengahnya langsung terbentuk lubang segi delapan yang cantik!',
+      title: 'Selipkan 2 Bilah Diagonal (Pola Silang X)',
+      subtitle: 'Mengunci Anyaman Tepat Melewati Titik Tengah',
+      desc: 'Inilah ciri khas utama Klakat! Ambil 2 bilah bambu panjang, selipkan secara menyilang (diagonal) dari sudut kiri atas ke kanan bawah, dan dari kanan atas ke kiri bawah hingga bertemu di titik pusat membentuk huruf X besar.',
+      teacherTip: 'Pastikan kedua bilah silang X diselipkan berselang-seling di antara bilah mendatar dan tegak agar mengunci sangat kuat!',
+      audioText: 'Langkah keempat: Selipkan dua bilah bambu panjang secara menyilang membentuk huruf X besar melewati titik tengah klakat.',
       svg: (
         <svg viewBox="0 0 200 200" className="w-full h-full drop-shadow-md">
-          {/* Bingkai Luar */}
-          <rect x="40" y="40" width="120" height="120" fill="none" stroke="#d4b483" strokeWidth="7" />
-          {/* Kisi-kisi */}
-          <line x1="75" y1="35" x2="75" y2="165" stroke="#b08d57" strokeWidth="5" />
-          <line x1="125" y1="35" x2="125" y2="165" stroke="#b08d57" strokeWidth="5" />
-          <line x1="35" y1="75" x2="165" y2="75" stroke="#b08d57" strokeWidth="5" />
-          <line x1="35" y1="125" x2="165" y2="125" stroke="#b08d57" strokeWidth="5" />
-          {/* 4 Bilah Diagonal Sudamala Wadon */}
-          <line x1="45" y1="75" x2="75" y2="45" stroke="#f59e0b" strokeWidth="6" />
-          <line x1="125" y1="45" x2="155" y2="75" stroke="#f59e0b" strokeWidth="6" />
-          <line x1="45" y1="125" x2="75" y2="155" stroke="#f59e0b" strokeWidth="6" />
-          <line x1="125" y1="155" x2="155" y2="125" stroke="#f59e0b" strokeWidth="6" />
-          {/* Highlight Segi Delapan di tengah */}
-          <polygon points="85,75 115,75 125,85 125,115 115,125 85,125 75,115 75,85" fill="#fef08a" stroke="#d97706" strokeWidth="2" opacity="0.6" />
-          <text x="100" y="190" fill="#d97706" fontSize="11" fontWeight="bold" textAnchor="middle">Mata Sudamala Segi Delapan</text>
+          {/* Grid tipis sebagai latar */}
+          <rect x="36" y="36" width="128" height="124" fill="none" stroke="#d4b483" strokeWidth="6" />
+          <line x1="68" y1="36" x2="68" y2="160" stroke="#d4b483" strokeWidth="4.5" />
+          <line x1="100" y1="36" x2="100" y2="160" stroke="#d4b483" strokeWidth="4.5" />
+          <line x1="132" y1="36" x2="132" y2="160" stroke="#d4b483" strokeWidth="4.5" />
+          <line x1="36" y1="67" x2="164" y2="67" stroke="#d4b483" strokeWidth="4.5" />
+          <line x1="36" y1="98" x2="164" y2="98" stroke="#d4b483" strokeWidth="4.5" />
+          <line x1="36" y1="129" x2="164" y2="129" stroke="#d4b483" strokeWidth="4.5" />
+          {/* 2 Bilah Silang X Menonjol */}
+          <line x1="48" y1="48" x2="152" y2="148" stroke="#f59e0b" strokeWidth="8" strokeLinecap="round" />
+          <line x1="152" y1="48" x2="48" y2="148" stroke="#d97706" strokeWidth="8" strokeLinecap="round" />
+          <circle cx="100" cy="98" r="6" fill="#fef08a" stroke="#b45309" strokeWidth="2" />
+          <text x="100" y="186" fill="#b45309" fontSize="11" fontWeight="bold" textAnchor="middle">2 Bilah Silang X di Tengah</text>
         </svg>
       )
     },
     {
       step: 5,
-      title: 'Kunci & Rapatkan Titik Persilangan',
-      subtitle: 'Mengapit dengan Bilah Pengunci Ganda',
-      desc: 'Pasang bilah pengapit pada bingkai luar dan kencangkan persilangan kisi-kisi. Rapatkan celah anyaman agar bilah tidak mudah terlepas dan bentuk bujur sangkar tetap kokoh saat diangkat.',
-      teacherTip: 'Bantu siswa menekan perlahan titik persilangan bambu agar bilah terkunci rapat tanpa membuat bambu patah.',
-      audioText: 'Langkah kelima: Kunci dan rapatkan seluruh titik persilangan bilah bambu agar anyaman klakat menjadi kuat dan kokoh.',
+      title: 'Kunci & Rapatkan Seluruh Persilangan',
+      subtitle: 'Meratakan Posisi Bilah dan Sudut Bingkai',
+      desc: 'Tekan dan rapatkan seluruh titik pertemuan bilah kisi-kisi, bingkai luar, dan silang X di tengah. Pastikan posisi kotak-kotak seragam dan tidak ada bilah yang longgar saat klakat diangkat.',
+      teacherTip: 'Bantu siswa menekan perlahan titik persilangan bambu agar bilah terkunci rapat tanpa membuat bambu retak.',
+      audioText: 'Langkah kelima: Rapatkan seluruh titik persilangan bilah bambu dan bingkai luar agar klakat terasa kokoh dan kuat.',
       svg: (
         <svg viewBox="0 0 200 200" className="w-full h-full drop-shadow-md">
-          {/* Rangka kokoh terkunci */}
-          <rect x="40" y="40" width="120" height="120" rx="3" fill="#fef3c7" stroke="#b45309" strokeWidth="3" />
-          {/* Garis pengunci */}
-          <line x1="25" y1="40" x2="175" y2="40" stroke="#92400e" strokeWidth="6" />
-          <line x1="25" y1="160" x2="175" y2="160" stroke="#92400e" strokeWidth="6" />
-          <line x1="40" y1="25" x2="40" y2="175" stroke="#92400e" strokeWidth="6" />
-          <line x1="160" y1="25" x2="160" y2="175" stroke="#92400e" strokeWidth="6" />
-          {/* Panah rapat */}
-          <path d="M 20 100 L 35 100" stroke="#059669" strokeWidth="4" />
-          <path d="M 180 100 L 165 100" stroke="#059669" strokeWidth="4" />
-          <text x="100" y="190" fill="#475569" fontSize="11" fontWeight="bold" textAnchor="middle">Kunci & Rapatkan Bingkai</text>
+          <rect x="40" y="38" width="120" height="120" fill="#fef9ec" stroke="#b45309" strokeWidth="6" />
+          <line x1="50" y1="48" x2="150" y2="148" stroke="#d97706" strokeWidth="6" />
+          <line x1="150" y1="48" x2="50" y2="148" stroke="#d97706" strokeWidth="6" />
+          <line x1="70" y1="38" x2="70" y2="158" stroke="#c8ab76" strokeWidth="4.5" />
+          <line x1="100" y1="38" x2="100" y2="158" stroke="#c8ab76" strokeWidth="4.5" />
+          <line x1="130" y1="38" x2="130" y2="158" stroke="#c8ab76" strokeWidth="4.5" />
+          <line x1="40" y1="68" x2="160" y2="68" stroke="#c8ab76" strokeWidth="4.5" />
+          <line x1="40" y1="98" x2="160" y2="98" stroke="#c8ab76" strokeWidth="4.5" />
+          <line x1="40" y1="128" x2="160" y2="128" stroke="#c8ab76" strokeWidth="4.5" />
+          {/* Panah merapatkan */}
+          <path d="M 18 98 L 33 98" stroke="#059669" strokeWidth="4" strokeLinecap="round" />
+          <path d="M 182 98 L 167 98" stroke="#059669" strokeWidth="4" strokeLinecap="round" />
+          <text x="100" y="185" fill="#475569" fontSize="11" fontWeight="bold" textAnchor="middle">Rapatkan & Kunci Bingkai</text>
         </svg>
       )
     },
     {
       step: 6,
-      title: 'Pasang Tali Tengah & Rapikan Ujung',
-      subtitle: 'Sentuhan Akhir Klakat Sudamala Wadon',
-      desc: 'Pasang tali penyeimbang kecil di tengah lubang segi delapan menggunakan serat bambu atau benang tebusan. Potong rapi kelebihan bilah dengan menyisakan taji sudut yang manis. Klakat Sudamala Wadon siap digunakan!',
-      teacherTip: 'Berikan apresiasi bintang prestasi kepada setiap siswa yang berhasil menyelesaikan karya kriya bambu perdananya!',
-      audioText: 'Langkah keenam: Pasang tali di tengah dan rapikan ujung-ujung bambu. Hore! Klakat Sudamala Wadon buatanmu sudah selesai dan sangat indah!',
+      title: 'Rapikan Ujung Bilah & Klakat Siap!',
+      subtitle: 'Sentuhan Akhir Anyaman Klakat Bali',
+      desc: 'Periksa kembali ujung-ujung bilah di sekeliling bingkai. Potong ujung yang terlalu panjang dan sisakan sedikit ujung taji di tiap tepi untuk menahan jepitan. Hore, Klakat buatanmu sudah selesai!',
+      teacherTip: 'Berikan apresiasi bintang prestasi kepada setiap siswa yang berhasil menyelesaikan karya kriya Klakat perdananya!',
+      audioText: 'Langkah keenam: Rapikan ujung-ujung bilah di tepi bingkai. Hore! Klakat buatanmu sudah selesai, rapi, dan sangat kokoh!',
       svg: (
         <svg viewBox="0 0 200 200" className="w-full h-full drop-shadow-md">
-          {/* Klakat Selesai Lengkap */}
-          <line x1="20" y1="35" x2="180" y2="35" stroke="#d4b483" strokeWidth="7" />
-          <line x1="20" y1="165" x2="180" y2="165" stroke="#d4b483" strokeWidth="7" />
-          <line x1="35" y1="20" x2="35" y2="180" stroke="#b08d57" strokeWidth="7" />
-          <line x1="165" y1="20" x2="165" y2="180" stroke="#b08d57" strokeWidth="7" />
-          {/* Inner Grid */}
-          <line x1="75" y1="28" x2="75" y2="172" stroke="#b08d57" strokeWidth="5" />
-          <line x1="125" y1="28" x2="125" y2="172" stroke="#b08d57" strokeWidth="5" />
-          <line x1="28" y1="75" x2="172" y2="75" stroke="#d4b483" strokeWidth="5" />
-          <line x1="28" y1="125" x2="172" y2="125" stroke="#d4b483" strokeWidth="5" />
-          {/* Diagonals */}
-          <line x1="40" y1="75" x2="75" y2="40" stroke="#eab308" strokeWidth="5" />
-          <line x1="125" y1="40" x2="160" y2="75" stroke="#eab308" strokeWidth="5" />
-          <line x1="40" y1="125" x2="75" y2="160" stroke="#eab308" strokeWidth="5" />
-          <line x1="125" y1="160" x2="160" y2="125" stroke="#eab308" strokeWidth="5" />
-          {/* Central Tie */}
-          <line x1="100" y1="75" x2="100" y2="125" stroke="#78350f" strokeWidth="3" />
-          <circle cx="100" cy="115" r="3.5" fill="#78350f" />
-          <text x="100" y="195" fill="#b45309" fontSize="11" fontWeight="bold" textAnchor="middle">Klakat Sudamala Wadon Selesai</text>
+          {/* 2 Bilah Silang X */}
+          <line x1="48" y1="48" x2="152" y2="152" stroke="#d97706" strokeWidth="6" strokeLinecap="round" />
+          <line x1="152" y1="48" x2="48" y2="152" stroke="#d97706" strokeWidth="6" strokeLinecap="round" />
+          {/* 3 Bilah Dalam */}
+          <line x1="68" y1="30" x2="68" y2="170" stroke="#c8ab76" strokeWidth="5" />
+          <line x1="100" y1="30" x2="100" y2="170" stroke="#c8ab76" strokeWidth="5" />
+          <line x1="132" y1="30" x2="132" y2="170" stroke="#c8ab76" strokeWidth="5" />
+          <line x1="30" y1="68" x2="170" y2="68" stroke="#e2cc9c" strokeWidth="5" />
+          <line x1="30" y1="100" x2="170" y2="100" stroke="#e2cc9c" strokeWidth="5.5" />
+          <line x1="30" y1="132" x2="170" y2="132" stroke="#e2cc9c" strokeWidth="5" />
+          {/* Bingkai Luar dengan ujung taji rapi */}
+          <line x1="24" y1="36" x2="176" y2="36" stroke="#b08d57" strokeWidth="7" strokeLinecap="square" />
+          <line x1="24" y1="164" x2="176" y2="164" stroke="#b08d57" strokeWidth="7" strokeLinecap="square" />
+          <line x1="36" y1="24" x2="36" y2="176" stroke="#d4b483" strokeWidth="7" strokeLinecap="square" />
+          <line x1="164" y1="24" x2="164" y2="176" stroke="#d4b483" strokeWidth="7" strokeLinecap="square" />
+          <text x="100" y="194" fill="#b45309" fontSize="11" fontWeight="bold" textAnchor="middle">Klakat Siap Digunakan!</text>
         </svg>
       )
     }
@@ -204,7 +204,7 @@ export default function KlakatTutorial({ setActiveTab }) {
               <Scissors className="w-5 h-5" />
             </span>
             <h2 className="text-xl sm:text-2xl font-black text-slate-800">
-              Tutorial Menganyam Klakat Sudamala Wadon
+              Tutorial Menganyam Klakat
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -240,7 +240,7 @@ export default function KlakatTutorial({ setActiveTab }) {
             {stepData.svg}
           </div>
           <span className="mt-3 text-xs font-bold text-slate-400">
-            Ilustrasi Langkah Ke-{stepData.step} dari 6 (Klakat Sudamala)
+            Ilustrasi Langkah Ke-{stepData.step} dari 6 (Klakat)
           </span>
         </div>
 

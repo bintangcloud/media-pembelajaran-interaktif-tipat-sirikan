@@ -2,12 +2,8 @@ import React, { useState } from 'react';
 import { 
   Award, 
   Printer, 
-  Sparkles, 
   User, 
   School, 
-  CheckCircle2, 
-  Calendar, 
-  ShieldCheck, 
   Trees, 
   UserCheck, 
   MapPin, 
@@ -29,8 +25,8 @@ export default function KlakatCertificate({ quizScore }) {
   const [mentorRole, setMentorRole] = useState('Pengrajin Bambu & Kriya Upakara');
 
   const [cityLocation, setCityLocation] = useState('Singaraja');
-  const [certDay, setCertDay] = useState('24');
-  const [certMonth, setCertMonth] = useState('November');
+  const [certDay, setCertDay] = useState('9');
+  const [certMonth, setCertMonth] = useState('Desember');
   const [certYear, setCertYear] = useState('2026');
 
   const months = [
@@ -66,7 +62,7 @@ export default function KlakatCertificate({ quizScore }) {
                 <Award className="w-5 h-5" />
               </span>
               <h2 className="text-xl sm:text-2xl font-black text-slate-800">
-                Sertifikat Kelulusan Kriya Klakat Sudamala
+                Sertifikat Kelulusan Kriya Klakat
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -292,10 +288,10 @@ export default function KlakatCertificate({ quizScore }) {
                 SERTIFIKAT PENGHARGAAN
               </span>
               <h2 className="text-3xl font-black text-slate-900 tracking-tight mt-2 font-serif">
-                JUARA KELULUSAN KRIYA KLAKAT SUDAMALA
+                JUARA KELULUSAN KRIYA KLAKAT
               </h2>
               <p className="text-xs font-medium text-slate-500 mt-0.5">
-                Nomor: GB-MGJ/KS-SD/{certYear || new Date().getFullYear()}/112
+                Nomor: GB-MGJ/KL-SD/{certYear || new Date().getFullYear()}/112
               </p>
             </div>
           </div>
@@ -317,7 +313,7 @@ export default function KlakatCertificate({ quizScore }) {
             </p>
 
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed max-w-2xl mx-auto font-medium">
-              Telah menunjukkan ketekunan, ketelitian kriya motorik halus, dan keberhasilan dalam memahami filosofi penyucian diri Sudamala serta menguasai teknik menganyam bilah bambu Klakat Sudamala Wadon (Mata Segi Delapan).
+              Telah menunjukkan ketekunan, ketelitian kriya motorik halus, dan keberhasilan dalam memahami filosofi kearifan lokal pohon bambu serta menguasai teknik menganyam Klakat Tradisi Bali (kisi 4x4 dan silang X tengah).
             </p>
           </div>
 

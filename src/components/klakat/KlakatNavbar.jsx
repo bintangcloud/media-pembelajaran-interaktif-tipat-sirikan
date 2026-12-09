@@ -57,10 +57,10 @@ export default function KlakatNavbar({ activeTab, setActiveTab, isSoundOn, setIs
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-800 group-hover:text-amber-800 transition-colors">
-                  Klakat Sudamala
+                  Klakat
                 </h1>
                 <span className="px-2.5 py-0.5 text-[11px] font-black rounded-full bg-amber-100 text-amber-800 border border-amber-300">
-                  Wadon
+                  Cilik
                 </span>
               </div>
               <p className="text-xs font-semibold text-slate-400">

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { 
-  Gamepad2, 
   Trophy, 
   Sparkles, 
   CheckCircle2, 
@@ -16,10 +15,10 @@ import { sound } from '../../utils/sound';
 export default function KlakatGames({ setActiveTab, setQuizPassedScore }) {
   // Game 1: Timeline Puzzle
   const initialPuzzleItems = [
-    { id: 3, text: 'Selipkan bilah kisi-kisi horisontal dan vertikal' },
+    { id: 3, text: 'Pasang bingkai penjepit luar di keempat sisi (kisi 4x4)' },
     { id: 1, text: 'Belah dan serut bilah bambu hingga halus dan bersih' },
-    { id: 4, text: 'Pasang 4 bilah diagonal membentuk lubang segi delapan' },
-    { id: 2, text: 'Susun 4 bilah membentuk bingkai bujur sangkar luar' }
+    { id: 4, text: 'Selipkan 2 bilah diagonal membentuk silang X di tengah' },
+    { id: 2, text: 'Susun 3 bilah tegak dan 3 bilah mendatar secara selang-seling' }
   ];
 
   const [puzzleItems, setPuzzleItems] = useState(initialPuzzleItems);
@@ -66,9 +65,9 @@ export default function KlakatGames({ setActiveTab, setQuizPassedScore }) {
   // Game 2: Multiple Choice Quiz
   const questions = [
     {
-      question: 'Bahan alami apakah yang digunakan sebagai bahan utama pembuatan Klakat Sudamala?',
+      question: 'Bahan alami apakah yang digunakan sebagai bahan utama pembuatan Klakat khas Bali?',
       options: [
-        'Bilah bambu (tiing) yang diserut tipis dan halus',
+        'Bilah bambu (tiing) yang diserut tipis, bersih, dan halus',
         'Kertas karton daur ulang',
         'Plastik cetakan pabrik'
       ],
@@ -76,34 +75,34 @@ export default function KlakatGames({ setActiveTab, setQuizPassedScore }) {
       explanation: 'Benar! Klakat dibuat dari bilah bambu pilihan yang bersih (sukla) dan diserut halus.'
     },
     {
-      question: 'Apakah makna dari kata "Sudamala" dalam ajaran kearifan lokal Bali?',
+      question: 'Apa fungsi utama Klakat dalam tradisi masyarakat Bali?',
       options: [
-        'Penyucian segala noda, kekotoran pikiran, dan ketidakharmonisan lahir batin',
-        'Nama makanan penutup tradisional khas pegunungan',
-        'Tarian adat penyambutan tamu'
+        'Sebagai alas atau tataan suci banten dan sarana upacara adat Bali',
+        'Sebagai alat olahraga di lapangan sekolah',
+        'Sebagai wadah pensil di meja belajar'
       ],
       correct: 0,
-      explanation: 'Tepat sekali! "Suda" berarti suci/bersih dan "Mala" berarti kotoran/noda, bermakna pembersihan diri dan alam semesta.'
+      explanation: 'Tepat sekali! Klakat merupakan anyaman bambu datar yang berfungsi sebagai alas atau tataan sarana upacara di Bali.'
     },
     {
-      question: 'Berbentuk apakah lubang di bagian tengah pada Klakat Sudamala Wadon?',
+      question: 'Berapa banyak kotak rongga kisi-kisi yang terbentuk pada badan Klakat ini?',
       options: [
-        'Segi delapan (oktagon) yang melambangkan Asta Aiswarya dan 8 penjuru angin',
-        'Lingkaran bulat sempurna',
-        'Segitiga runcing sama sisi'
+        '16 kotak rongga (kisi 4x4 dari 5 bilah tegak & 5 bilah mendatar)',
+        '3 kotak rongga segitiga',
+        '2 kotak panjang saja'
       ],
       correct: 0,
-      explanation: 'Hebat! Klakat Sudamala Wadon bercirikan lubang segi delapan di bagian tengahnya.'
+      explanation: 'Hebat! Kisi-kisi Klakat tersusun dari 5 bilah tegak dan 5 bilah mendatar yang membentuk 16 kotak rongga persegi (4x4).'
     },
     {
-      question: 'Apa fungsi utama dari 4 bilah bambu diagonal (serong) pada Klakat Sudamala Wadon?',
+      question: 'Apa fungsi 2 bilah bambu panjang yang dipasang menyilang (pola X) di bagian tengah Klakat?',
       options: [
-        'Mengunci kisi-kisi dan membentuk jendela segi delapan di tengah',
-        'Sebagai tali pengikat makanan',
-        'Sebagai pegangan tangan saat dipotong'
+        'Mengunci dan memperkuat kerangka klakat agar kokoh serta tidak miring',
+        'Hanya sebagai hiasan warna-warni sementara',
+        'Sebagai pegangan saat memotong bambu'
       ],
       correct: 0,
-      explanation: 'Luar biasa! 4 bilah diagonal di tiap kuadran sudut memotong kisi-kisi sehingga menghasilkan bentuk segi delapan yang presisi.'
+      explanation: 'Luar biasa! 2 bilah diagonal yang membentuk huruf X di titik tengah menjadi pengunci utama agar klakat kokoh dan simetris.'
     },
     {
       question: 'Pelajaran budi pekerti apa yang bisa kita teladani dari pohon bambu di lingkungan sekolah?',
@@ -177,7 +176,7 @@ export default function KlakatGames({ setActiveTab, setQuizPassedScore }) {
             </span>
             <div>
               <h3 className="text-xl font-black text-slate-800">
-                Tantangan 1: Urutkan Tahapan Membuat Klakat Sudamala
+                Tantangan 1: Urutkan Tahapan Membuat Klakat
               </h3>
               <p className="text-xs text-slate-500">
                 Susun 4 kartu di bawah ini dari langkah pertama hingga langkah terakhir!
@@ -276,10 +275,10 @@ export default function KlakatGames({ setActiveTab, setQuizPassedScore }) {
             </span>
             <div>
               <h3 className="text-xl font-black text-slate-800">
-                Tantangan 2: Kuis Juara Klakat Sudamala
+                Tantangan 2: Kuis Juara Klakat
               </h3>
               <p className="text-xs text-slate-500">
-                Uji pengetahuanmu tentang anyaman bambu, filosofi Asta Aiswarya, dan kearifan lokal!
+                Uji pengetahuanmu tentang anyaman bambu, struktur kisi 4x4, silang X, dan kearifan lokal!
               </p>
             </div>
           </div>
@@ -352,7 +351,7 @@ export default function KlakatGames({ setActiveTab, setQuizPassedScore }) {
                 {score >= 80 ? 'Luar Biasa, Kamu Juara Kriya Bambu!' : 'Bagus Sekali, Terus Berlatih!'}
               </h4>
               <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                Kamu telah menyelesaikan 5 pertanyaan kuis kearifan lokal Klakat Sudamala.
+                Kamu telah menyelesaikan 5 pertanyaan kuis kearifan lokal Klakat Bali.
               </p>
             </div>
 

@@ -8,9 +8,7 @@ import {
   Compass, 
   Sparkles, 
   CheckCircle2, 
-  ChevronRight, 
-  Layers, 
-  Maximize2 
+  ChevronRight 
 } from 'lucide-react';
 import { sound } from '../../utils/sound';
 
@@ -26,51 +24,51 @@ export default function KlakatViewer3D() {
 
   const [isAutoRotate, setIsAutoRotate] = useState(true);
   const [theme, setTheme] = useState('alami'); // 'alami' | 'kering' | 'emas'
-  const [mode, setMode] = useState('realistis'); // 'realistis' | 'struktur' | 'xray' | 'exploded'
+  const [mode, setMode] = useState('realistis'); // 'realistis' | 'struktur' | 'exploded' | 'wireframe'
   const [activeHotspot, setActiveHotspot] = useState(null);
   const [tooltipInfo, setTooltipInfo] = useState(null);
 
-  // Hotspot definitions for Klakat Sudamala Wadon
+  // Hotspot definitions matching the real Klakat photo (4x4 grid + big X cross)
   const hotspots = [
     {
-      id: 'mata-sudamala',
-      title: 'Mata Sudamala (Lubang Segi Delapan)',
+      id: 'silang-x',
+      title: 'Silang Diagonal Tengah (Pola X)',
       part: 'Tengah Anyaman',
-      desc: 'Ciri khas utama Klakat Sudamala Wadon: lubang segi delapan di bagian tengah yang melambangkan Asta Aiswarya (8 kemahakuasaan Tuhan) dan simbol Pradana (kesuburan & pembersihan mala).',
-      pos: [0, 0, 0.45],
+      desc: 'Dua bilah bambu panjang dipasang menyilang membentuk huruf X tepat melewati titik pusat. Berfungsi sebagai pengunci utama agar bentuk persegi klakat tetap kokoh dan tidak miring.',
+      pos: [0, 0, 0.35],
       badgeColor: 'bg-amber-500 text-white',
     },
     {
-      id: 'bilah-diagonal',
-      title: '4 Bilah Diagonal (Serong)',
-      part: 'Empat Kuadran Sudut',
-      desc: 'Empat bilah bambu yang dipasang menyerong di tiap sudut. Bilah ini mengunci kisi-kisi dan secara presisi membentuk jendela segi delapan di tengah.',
-      pos: [0.85, 0.85, 0.35],
+      id: 'kisi-grid',
+      title: 'Kisi-Kisi 4x4 (16 Kotak Rongga)',
+      part: 'Badan Klakat',
+      desc: 'Dibentuk oleh anyaman selang-seling bilah tegak dan bilah mendatar (3 bilah dalam + 2 bilah tepi di tiap arah) yang rapi dan seimbang.',
+      pos: [0.9, 0.45, 0.25],
       badgeColor: 'bg-emerald-600 text-white',
     },
     {
-      id: 'bingkai-persegi',
-      title: 'Bingkai Luar Bujur Sangkar',
-      part: 'Empat Sisi Luar',
-      desc: 'Terdiri dari bilah bambu tebal berlapis yang saling mengapit dan mengunci, melambangkan Catur Loka Pala (empat penjuru penopang alam).',
+      id: 'bingkai-penjepit',
+      title: 'Bingkai Penjepit Luar (4 Sisi)',
+      part: 'Empat Sisi Tepi',
+      desc: 'Bilah bambu ganda di sisi atas, bawah, kiri, dan kanan yang saling menjepit ujung seluruh bilah kisi-kisi agar anyaman terkunci kuat.',
       pos: [0, 1.85, 0.25],
       badgeColor: 'bg-indigo-600 text-white',
     },
     {
-      id: 'ujung-berlebih',
-      title: 'Ujung Bilah Berlebih (Taji)',
-      part: 'Pojok Bingkai Luar',
-      desc: 'Bilah bambu sengaja dilebihkan sedikit di sudut-sudutnya sebagai ciri khas kriya bambu Bali, memudahkan pengikatan tali saat upacara.',
-      pos: [2.05, 2.05, 0.15],
-      badgeColor: 'bg-teal-600 text-white',
+      id: 'titik-pusat',
+      title: 'Titik Pertemuan Pusat',
+      part: 'Pusat Keseimbangan',
+      desc: 'Titik bertemunya bilah tegak tengah, bilah mendatar tengah, dan dua bilah silang X secara bersamaan di tengah-tengah klakat.',
+      pos: [0, 0, 0.15],
+      badgeColor: 'bg-rose-600 text-white',
     },
     {
-      id: 'tali-tengah',
-      title: 'Tali Penyeimbang / Gantungan',
-      part: 'Pusat Lubang',
-      desc: 'Tali serat bambu atau benang tebusan di tengah lubang untuk mengikat perlengkapan banten atau caru sudamala.',
-      pos: [0, 0, 0.1],
-      badgeColor: 'bg-rose-600 text-white',
+      id: 'ujung-taji',
+      title: 'Ujung Bilah Tepi',
+      part: 'Pojok Bingkai Luar',
+      desc: 'Ujung bilah bingkai yang dilebihkan sedikit di sudut-sudutnya berfungsi menahan ikatan jepitan bambu agar tidak mudah terlepas.',
+      pos: [1.95, 1.95, 0.15],
+      badgeColor: 'bg-teal-600 text-white',
     }
   ];
 
@@ -83,44 +81,42 @@ export default function KlakatViewer3D() {
 
     let baseColor, fiberColor, highlightColor;
     if (type === 'kering') {
-      // Bambu kering upakara (warm golden beige)
       baseColor = '#d9b375';
       fiberColor = '#b88f4b';
       highlightColor = '#ecd5a4';
     } else if (type === 'emas') {
-      // Bambu kuning sakral (ceremonial golden)
       baseColor = '#eab308';
       fiberColor = '#ca8a04';
       highlightColor = '#fef08a';
     } else {
-      // Bambu alami segar (sukla - natural fresh bamboo)
-      baseColor = '#d4c59b';
-      fiberColor = '#b3a072';
-      highlightColor = '#ede3c5';
+      // Bambu alami (sukla - natural light cream bamboo like in the photo)
+      baseColor = '#dfd3b3';
+      fiberColor = '#bfa97d';
+      highlightColor = '#f2ead3';
     }
 
     ctx.fillStyle = baseColor;
     ctx.fillRect(0, 0, 512, 512);
 
-    // Fine bamboo longitudinal fibers (serat lurus bilah bambu)
+    // Fine bamboo longitudinal fibers
     for (let x = 0; x < 512; x += 2) {
       ctx.strokeStyle = Math.random() > 0.4 ? fiberColor : highlightColor;
       ctx.lineWidth = 1;
-      ctx.globalAlpha = 0.25 + Math.random() * 0.35;
+      ctx.globalAlpha = 0.28 + Math.random() * 0.35;
       ctx.beginPath();
       ctx.moveTo(x, 0);
       ctx.lineTo(x + (Math.random() * 2 - 1), 512);
       ctx.stroke();
     }
 
-    // Subtle bamboo nodes (ruas bambu halus)
+    // Subtle bamboo nodes
     for (let y = 120; y < 512; y += 220) {
       const gradNode = ctx.createLinearGradient(0, y - 10, 0, y + 10);
-      gradNode.addColorStop(0, 'rgba(0,0,0,0.18)');
-      gradNode.addColorStop(0.5, 'rgba(255,255,255,0.25)');
-      gradNode.addColorStop(1, 'rgba(0,0,0,0.18)');
+      gradNode.addColorStop(0, 'rgba(0,0,0,0.16)');
+      gradNode.addColorStop(0.5, 'rgba(255,255,255,0.22)');
+      gradNode.addColorStop(1, 'rgba(0,0,0,0.16)');
       ctx.fillStyle = gradNode;
-      ctx.globalAlpha = 0.5;
+      ctx.globalAlpha = 0.45;
       ctx.fillRect(0, y - 10, 512, 20);
     }
 
@@ -168,7 +164,7 @@ export default function KlakatViewer3D() {
     controlsRef.current = controls;
 
     // 5. Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.4);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.45);
     scene.add(ambientLight);
 
     const dirLight1 = new THREE.DirectionalLight(0xfff5e6, 1.9);
@@ -176,7 +172,7 @@ export default function KlakatViewer3D() {
     dirLight1.castShadow = true;
     scene.add(dirLight1);
 
-    const dirLight2 = new THREE.DirectionalLight(0xaad8b0, 0.7);
+    const dirLight2 = new THREE.DirectionalLight(0xb8d8be, 0.7);
     dirLight2.position.set(-6, -5, -4);
     scene.add(dirLight2);
 
@@ -187,7 +183,6 @@ export default function KlakatViewer3D() {
 
     buildKlakat(theme, mode);
 
-    // Animation Loop
     const animate = () => {
       animationFrameId.current = requestAnimationFrame(animate);
       controls.update();
@@ -195,7 +190,6 @@ export default function KlakatViewer3D() {
     };
     animate();
 
-    // Handle Resize
     const handleResize = () => {
       if (!container || !renderer || !camera) return;
       const w = container.clientWidth;
@@ -216,12 +210,13 @@ export default function KlakatViewer3D() {
     };
   }, []);
 
-  // Build Klakat Sudamala Wadon 3D model
+  // Build Klakat 3D Model matching the exact photo:
+  // 5 horizontal slats + 5 vertical slats (creating 4x4 grid of 16 square holes)
+  // Double-clamped outer edges + 2 long diagonal slats crossing in an "X" through the center!
   const buildKlakat = (currentTheme, currentMode) => {
     const klakatGroup = klakatGroupRef.current;
     if (!klakatGroup) return;
 
-    // Clear previous objects
     while (klakatGroup.children.length > 0) {
       const obj = klakatGroup.children[0];
       klakatGroup.remove(obj);
@@ -236,43 +231,49 @@ export default function KlakatViewer3D() {
 
     const texture = createBambooTexture(currentTheme);
 
-    // Material setup
     let bambooMat;
+    let diagMat;
     if (currentMode === 'wireframe') {
-      bambooMat = new THREE.MeshBasicMaterial({
-        color: 0xca8a04,
-        wireframe: true,
-      });
-    } else if (currentMode === 'xray') {
-      bambooMat = new THREE.MeshStandardMaterial({
-        color: 0xd97706,
-        transparent: true,
-        opacity: 0.42,
-        roughness: 0.3,
-        side: THREE.DoubleSide,
-      });
+      bambooMat = new THREE.MeshBasicMaterial({ color: 0xb45309, wireframe: true });
+      diagMat = new THREE.MeshBasicMaterial({ color: 0xd97706, wireframe: true });
     } else if (currentMode === 'struktur') {
       bambooMat = new THREE.MeshStandardMaterial({
-        color: currentTheme === 'emas' ? 0xf59e0b : 0xd4a373,
-        roughness: 0.25,
+        color: currentTheme === 'emas' ? 0xf59e0b : 0xd4b483,
+        roughness: 0.35,
+        metalness: 0.08,
+      });
+      // Highlight the 2 diagonal X slats in struktur mode so kids see them clearly
+      diagMat = new THREE.MeshStandardMaterial({
+        color: 0xd97706,
+        roughness: 0.3,
         metalness: 0.1,
       });
     } else {
-      // Realistis
       bambooMat = new THREE.MeshStandardMaterial({
         map: texture,
         roughness: 0.55,
         metalness: 0.05,
         side: THREE.DoubleSide,
       });
+      diagMat = bambooMat;
     }
 
-    const explodeZ = currentMode === 'exploded' ? 0.35 : 0;
+    const explodeZ = currentMode === 'exploded' ? 0.38 : 0;
 
-    // Helper: Create a single bamboo slat (bilah tiing)
-    const createSlat = (length, width, thickness, x, y, z, rotZ = 0) => {
-      const geom = new THREE.BoxGeometry(length, width, thickness, 4, 1, 1);
-      const mesh = new THREE.Mesh(geom, bambooMat);
+    // Helper: Create a wavy/interlaced bamboo slat so over-under weaving looks authentic
+    const createWovenSlat = (length, width, thickness, x, y, z, rotZ, waveSign, waveFreq, mat = bambooMat) => {
+      const geom = new THREE.BoxGeometry(length, width, thickness, 32, 1, 1);
+      if (waveSign !== 0) {
+        const pos = geom.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const vx = pos.getX(i);
+          const vz = pos.getZ(i);
+          const wave = Math.cos(vx * waveFreq) * 0.032 * waveSign;
+          pos.setZ(i, vz + wave);
+        }
+        geom.computeVertexNormals();
+      }
+      const mesh = new THREE.Mesh(geom, mat);
       mesh.position.set(x, y, z);
       mesh.rotation.z = rotZ;
       mesh.castShadow = true;
@@ -282,92 +283,59 @@ export default function KlakatViewer3D() {
       return mesh;
     };
 
-    const slatW = 0.22; // slat width
-    const slatT = 0.045; // slat thickness
-    const frameLength = 4.2; // frame length with extended corner tips
+    const slatW = 0.17;
+    const slatT = 0.042;
+    const outerCoord = 1.80; // Grid spans -1.80 to +1.80 (step = 0.90 -> 4 cells of 0.90!)
+    const innerCoords = [-0.90, 0, 0.90];
+    const outerLength = 4.02; // slight protruding tips at edges
+    const innerLength = 3.84;
+    const waveFreq = Math.PI / 0.90;
 
     // -------------------------------------------------------------
-    // 1. OUTER BORDER FRAME (Bingkai Luar Bujur Sangkar dengan Ujung Berlebih)
+    // 1. OUTER DOUBLE-CLAMPED BORDER FRAME (Bingkai Penjepit 4 Sisi)
     // -------------------------------------------------------------
-    // Top Frame Slats (Double layers for authentic overlap)
-    createSlat(frameLength, slatW * 1.15, slatT, 0, 1.82, 0.05 + explodeZ);
-    createSlat(frameLength, slatW * 1.15, slatT, 0, 1.82, -0.05 - explodeZ);
+    // Top Edge (Front & Back clamping slats)
+    createWovenSlat(outerLength, slatW * 1.15, slatT, 0, outerCoord, 0.055 + explodeZ, 0, 0, 0);
+    createWovenSlat(outerLength, slatW * 1.15, slatT, 0, outerCoord, -0.055 - explodeZ, 0, 0, 0);
 
-    // Bottom Frame Slats
-    createSlat(frameLength, slatW * 1.15, slatT, 0, -1.82, 0.05 + explodeZ);
-    createSlat(frameLength, slatW * 1.15, slatT, 0, -1.82, -0.05 - explodeZ);
+    // Bottom Edge (Front & Back clamping slats)
+    createWovenSlat(outerLength, slatW * 1.15, slatT, 0, -outerCoord, 0.055 + explodeZ, 0, 0, 0);
+    createWovenSlat(outerLength, slatW * 1.15, slatT, 0, -outerCoord, -0.055 - explodeZ, 0, 0, 0);
 
-    // Left Frame Slats
-    createSlat(frameLength, slatW * 1.15, slatT, -1.82, 0, 0.02 + explodeZ, Math.PI / 2);
-    createSlat(frameLength, slatW * 1.15, slatT, -1.82, 0, -0.02 - explodeZ, Math.PI / 2);
+    // Left Edge (Front & Back clamping slats)
+    createWovenSlat(outerLength, slatW * 1.15, slatT, -outerCoord, 0, 0.032 + explodeZ * 0.85, Math.PI / 2, 0, 0);
+    createWovenSlat(outerLength, slatW * 1.15, slatT, -outerCoord, 0, -0.032 - explodeZ * 0.85, Math.PI / 2, 0, 0);
 
-    // Right Frame Slats
-    createSlat(frameLength, slatW * 1.15, slatT, 1.82, 0, 0.02 + explodeZ, Math.PI / 2);
-    createSlat(frameLength, slatW * 1.15, slatT, 1.82, 0, -0.02 - explodeZ, Math.PI / 2);
-
-    // -------------------------------------------------------------
-    // 2. INNER HORIZONTAL & VERTICAL GRID SLATS (Kisi-Kisi Anyaman)
-    // -------------------------------------------------------------
-    // 2 Inner Vertical Slats (leaving center open)
-    createSlat(3.9, slatW, slatT, -0.72, 0, 0.01, Math.PI / 2);
-    createSlat(3.9, slatW, slatT, 0.72, 0, 0.01, Math.PI / 2);
-
-    // 2 Inner Horizontal Slats
-    createSlat(3.9, slatW, slatT, 0, 0.72, -0.01);
-    createSlat(3.9, slatW, slatT, 0, -0.72, -0.01);
-
-    // Additional side reinforcement slats near borders
-    createSlat(3.7, slatW * 0.9, slatT, -1.35, 0, 0.015, Math.PI / 2);
-    createSlat(3.7, slatW * 0.9, slatT, 1.35, 0, 0.015, Math.PI / 2);
-    createSlat(3.7, slatW * 0.9, slatT, 0, 1.35, -0.015);
-    createSlat(3.7, slatW * 0.9, slatT, 0, -1.35, -0.015);
+    // Right Edge (Front & Back clamping slats)
+    createWovenSlat(outerLength, slatW * 1.15, slatT, outerCoord, 0, 0.032 + explodeZ * 0.85, Math.PI / 2, 0, 0);
+    createWovenSlat(outerLength, slatW * 1.15, slatT, outerCoord, 0, -0.032 - explodeZ * 0.85, Math.PI / 2, 0, 0);
 
     // -------------------------------------------------------------
-    // 3. THE 4 DIAGONAL SLATS (MATA SUDAMALA WADON - SEGI DELAPAN DI TENGAH)
+    // 2. INNER 3 VERTICAL & 3 HORIZONTAL SLATS (Membentuk Kisi 4x4 = 16 Kotak)
     // -------------------------------------------------------------
-    // These 4 diagonal slats traverse across the 4 corners,
-    // cutting off the square corners and creating the OCTAGONAL aperture!
-    const diagLength = 2.15;
-
-    // Top-Left Diagonal Slat (Quadrant 2)
-    // From (-1.8, 0.6) to (-0.6, 1.8) -> center around (-0.95, 0.95)
-    createSlat(diagLength, slatW * 0.95, slatT, -0.92, 0.92, 0.03 + explodeZ * 0.5, Math.PI / 4);
-
-    // Top-Right Diagonal Slat (Quadrant 1)
-    // From (0.6, 1.8) to (1.8, 0.6) -> center around (0.95, 0.95)
-    createSlat(diagLength, slatW * 0.95, slatT, 0.92, 0.92, 0.03 + explodeZ * 0.5, -Math.PI / 4);
-
-    // Bottom-Left Diagonal Slat (Quadrant 3)
-    // From (-1.8, -0.6) to (-0.6, -1.8) -> center around (-0.95, -0.95)
-    createSlat(diagLength, slatW * 0.95, slatT, -0.92, -0.92, 0.03 + explodeZ * 0.5, -Math.PI / 4);
-
-    // Bottom-Right Diagonal Slat (Quadrant 4)
-    // From (0.6, -1.8) to (1.8, -0.6) -> center around (0.95, -0.95)
-    createSlat(diagLength, slatW * 0.95, slatT, 0.92, -0.92, 0.03 + explodeZ * 0.5, Math.PI / 4);
-
-    // -------------------------------------------------------------
-    // 4. CENTRAL SUSPENSION STRAND / TIE (Tali Tengah Penyeimbang)
-    // -------------------------------------------------------------
-    const tieCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, 0.68, 0),
-      new THREE.Vector3(0.04, 0.25, 0.12),
-      new THREE.Vector3(-0.03, -0.20, 0.15),
-      new THREE.Vector3(0, -0.68, 0)
-    ]);
-    const tieGeom = new THREE.TubeGeometry(tieCurve, 20, 0.022, 6, false);
-    const tieMat = new THREE.MeshStandardMaterial({
-      color: 0x92400e,
-      roughness: 0.8,
+    innerCoords.forEach((cx, idx) => {
+      const sign = idx % 2 === 0 ? 1 : -1;
+      createWovenSlat(innerLength, slatW, slatT, cx, 0, -0.015 - explodeZ * 0.25, Math.PI / 2, sign, waveFreq);
     });
-    const tieMesh = new THREE.Mesh(tieGeom, tieMat);
-    tieMesh.castShadow = true;
-    klakatGroup.add(tieMesh);
 
-    // Small suspension knot at bottom
-    const knotGeom = new THREE.SphereGeometry(0.065, 8, 8);
-    const knotMesh = new THREE.Mesh(knotGeom, tieMat);
-    knotMesh.position.set(0, -0.25, 0.14);
-    klakatGroup.add(knotMesh);
+    innerCoords.forEach((cy, idx) => {
+      const sign = idx % 2 === 0 ? -1 : 1;
+      // Center horizontal slat sits slightly forward at center, just like in the photo
+      const zBias = idx === 1 ? 0.03 : 0.01;
+      createWovenSlat(innerLength, slatW, slatT, 0, cy, zBias + explodeZ * 0.25, 0, sign, waveFreq);
+    });
+
+    // -------------------------------------------------------------
+    // 3. TWO LONG DIAGONAL SLATS FORMING BIG "X" THROUGH THE CENTER
+    // Matches the exact photo: extends past the inner 2x2 intersections into the corner cells
+    // -------------------------------------------------------------
+    const diagLen = 3.95;
+
+    // Diagonal 1: Top-Left (-x, +y) to Bottom-Right (+x, -y) -> rotZ = -PI/4
+    createWovenSlat(diagLen, slatW * 1.05, slatT, 0, 0, -0.04 - explodeZ * 0.65, -Math.PI / 4, 0.5, waveFreq * 0.7, diagMat);
+
+    // Diagonal 2: Bottom-Left (-x, -y) to Top-Right (+x, +y) -> rotZ = +PI/4
+    createWovenSlat(diagLen, slatW * 1.05, slatT, 0, 0, 0.005 + explodeZ * 0.65, Math.PI / 4, -0.5, waveFreq * 0.7, diagMat);
   };
 
   useEffect(() => {
@@ -392,18 +360,16 @@ export default function KlakatViewer3D() {
     if (preset === 'depan') {
       camera.position.set(0, 0, 7.8);
       controls.target.set(0, 0, 0);
-    } else if (preset === 'mata-sudamala') {
-      // Focus closely on the central octagonal opening
-      camera.position.set(0, 0, 3.8);
+    } else if (preset === 'silang-x') {
+      camera.position.set(0, 0, 4.3);
       controls.target.set(0, 0, 0);
-      setActiveHotspot('mata-sudamala');
-      setTooltipInfo(hotspots.find(h => h.id === 'mata-sudamala'));
-    } else if (preset === 'bilah-diagonal') {
-      // Focus closely on Top-Right diagonal slat
-      camera.position.set(1.5, 1.5, 4.2);
-      controls.target.set(0.9, 0.9, 0);
-      setActiveHotspot('bilah-diagonal');
-      setTooltipInfo(hotspots.find(h => h.id === 'bilah-diagonal'));
+      setActiveHotspot('silang-x');
+      setTooltipInfo(hotspots.find(h => h.id === 'silang-x'));
+    } else if (preset === 'bingkai') {
+      camera.position.set(2.2, 2.2, 4.5);
+      controls.target.set(1.3, 1.3, 0);
+      setActiveHotspot('bingkai-penjepit');
+      setTooltipInfo(hotspots.find(h => h.id === 'bingkai-penjepit'));
     } else if (preset === 'miring') {
       camera.position.set(4.2, 3.8, 6.2);
       controls.target.set(0, 0, 0);
@@ -435,14 +401,14 @@ export default function KlakatViewer3D() {
               <Eye className="w-5 h-5" />
             </span>
             <h2 className="text-xl md:text-2xl font-black text-slate-800">
-              Laboratorium 3D Klakat Sudamala
+              Laboratorium 3D Klakat
             </h2>
             <span className="px-3 py-1 text-xs font-bold rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-              Model Sudamala Wadon (Segi Delapan)
+              Kisi 4x4 & Silang X Interaktif
             </span>
           </div>
           <p className="text-sm text-slate-500 mt-1">
-            Gunakan mouse atau sentuhan jari untuk memutar, zoom, dan memeriksa konstruksi bilah bambu serta lubang segi delapan di tengah.
+            Gunakan mouse atau sentuhan jari untuk memutar, zoom, dan memeriksa susunan bilah kisi 4x4 serta bilah silang X di bagian tengah.
           </p>
         </div>
 
@@ -456,7 +422,7 @@ export default function KlakatViewer3D() {
                 theme === 'alami' ? 'bg-amber-700 text-white shadow' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Bambu Sukla
+              Bambu Alami
             </button>
             <button
               onClick={() => { sound.playPop(); setTheme('kering'); }}
@@ -491,8 +457,9 @@ export default function KlakatViewer3D() {
               className={`px-2.5 py-1.5 rounded-lg transition-all ${
                 mode === 'struktur' ? 'bg-teal-600 text-white shadow' : 'text-slate-600'
               }`}
+              title="Sorot Bilah Silang X"
             >
-              Rangka Bilah
+              Sorot Silang X
             </button>
             <button
               onClick={() => { sound.playPop(); setMode('exploded'); }}
@@ -533,19 +500,19 @@ export default function KlakatViewer3D() {
           </button>
 
           <button
-            onClick={() => setCameraPreset('mata-sudamala')}
+            onClick={() => setCameraPreset('silang-x')}
             className="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 bg-amber-500/95 text-white backdrop-blur-md shadow-sm border border-amber-400 hover:bg-amber-600 transition-all"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            Fokus Mata Sudamala (Segi Delapan)
+            Fokus Silang X Tengah
           </button>
 
           <button
-            onClick={() => setCameraPreset('bilah-diagonal')}
+            onClick={() => setCameraPreset('bingkai')}
             className="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 bg-emerald-600/95 text-white backdrop-blur-md shadow-sm border border-emerald-500 hover:bg-emerald-700 transition-all"
           >
             <Compass className="w-3.5 h-3.5" />
-            Bilah Serong Sudut
+            Bingkai Penjepit Luar
           </button>
         </div>
 

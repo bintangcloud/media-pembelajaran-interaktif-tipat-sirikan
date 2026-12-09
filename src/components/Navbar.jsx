@@ -98,7 +98,7 @@ export default function Navbar({ activeTab, setActiveTab, isSoundOn, setIsSoundO
               <button
                 onClick={onSwitchToKlakat}
                 className="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm"
-                title="Beralih ke Modul Klakat Sudamala"
+                title="Beralih ke Modul Klakat"
               >
                 <Trees className="w-3.5 h-3.5 text-amber-700" />
                 <span className="hidden sm:inline">Modul Klakat</span>

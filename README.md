@@ -14,7 +14,7 @@ Dikembangkan sebagai bagian dari program kerja **GenBI Mengajar** oleh **Generas
 
 ## 📚 Dua Modul Pembelajaran Interaktif
 
-Aplikasi ini kini memiliki **2 modul lengkap** yang dapat diakses secara fleksibel:
+Aplikasi ini memiliki **2 modul lengkap** yang dapat diakses secara fleksibel:
 
 ### 1. 🌴 Modul Tipat Sirikan (Anyaman Janur Sasak $4 \times 4$)
 - **Laboratorium 3D:** Model bantal bujur sangkar dengan anyaman Sasak $4 \times 4$ (16 kotak). Pojok Kiri Atas dilengkapi **Celah Pengisian Beras** (dengan butiran beras 3D) dan 2 helai sisa janur panjang; Pojok Kanan Bawah dengan 2 sisa janur pendek pengunci.
@@ -22,11 +22,11 @@ Aplikasi ini kini memiliki **2 modul lengkap** yang dapat diakses secara fleksib
 - **Tutorial 6 Langkah:** Panduan menganyam dari membelah janur hingga pengisian beras dan penguncian rapat.
 - **Fitur Lengkap:** Puzzle urutan, kuis 5 soal dengan selebrasi *confetti*, sertifikat kelulusan digital, dan LKPD A4 Portrait siap cetak langsung di Halaman 1.
 
-### 2. 🎋 Modul Klakat Sudamala Wadon (Kriya Anyaman Bambu)
+### 2. 🎋 Modul Klakat (Kriya Anyaman Bambu Bali)
 - **Akses Langsung:** Tersedia tombol *switcher* pada navigasi dan berkas tersendiri di `klakat.html`.
-- **Laboratorium 3D:** Model 3D anyaman bilah bambu (*tiing*) dengan **Lubang Segi Delapan (Mata Sudamala Wadon)** di bagian tengah, 4 bilah diagonal di kuadran sudut, serta bingkai luar berujung taji khas Bali.
-- **Filosofi Luhur:** Makna *Sudamala* (penyucian kekotoran hati dan pikiran), simbol *Asta Aiswarya* & *Asta Dala* pada 8 sisi lubang tengah, serta keteladanan pohon bambu (hidup berumpun, lentur, dan rendah hati).
-- **Tutorial 6 Langkah:** Dari *nyebit* dan *nyisip tiing*, membuat bingkai bujur sangkar, kisi-kisi, pemasangan 4 bilah diagonal, hingga memasang tali tengah.
+- **Laboratorium 3D:** Model 3D anyaman bilah bambu (*tiing*) dengan **kisi persegi $4 \times 4$ (16 kotak rongga)**, bingkai penjepit ganda di 4 sisi, serta **2 bilah diagonal menyilang (pola X)** di titik tengah sebagai penguat dan pengunci anyaman.
+- **Filosofi Luhur:** Nilai ketelitian dan keteraturan kisi bujur sangkar, makna saling menguatkan pada persilangan X, serta keteladanan pohon bambu (hidup berumpun/gotong royong, lentur, dan rendah hati).
+- **Tutorial 6 Langkah:** Dari *nyebit* dan *nyisip tiing*, menyusun 3 bilah tegak & 3 mendatar, memasang bingkai penjepit luar (kisi $4 \times 4$), menyelipkan 2 bilah silang X di tengah, merapatkan persilangan, hingga merapikan ujung bilah.
 - **Fitur Lengkap:** Puzzle tahapan bambu, kuis interaktif, sertifikat pengrajin cilik A4 Landscape, dan LKPD A4 Portrait yang siap cetak langsung di Halaman 1.
 
 ---
@@ -62,7 +62,7 @@ npm run dev
 ```
 Buka browser:
 - Modul Tipat Sirikan: `http://localhost:3000/`
-- Modul Klakat Sudamala: `http://localhost:3000/klakat.html` (atau klik tombol **"Modul Klakat"** di navbar!)
+- Modul Klakat: `http://localhost:3000/klakat.html` (atau klik tombol **"Modul Klakat"** di navbar!)
 
 ### 4. Build untuk Produksi
 ```bash
