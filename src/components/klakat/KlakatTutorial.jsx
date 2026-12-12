@@ -19,7 +19,7 @@ export default function KlakatTutorial({ setActiveTab }) {
       title: 'Pilih & Serut Bilah Bambu (Nyebit & Nyisip)',
       subtitle: 'Persiapan Bilah Bambu yang Halus dan Sukla',
       desc: 'Pilih bambu yang bersih dan baru (sukla), potong sepanjang ±15-18 cm. Belah bambu menjadi bilah-bilah tipis seragam lalu serut kedua sisinya hingga halus agar aman dan lentur saat dianyam.',
-      teacherTip: 'Untuk siswa kelas 1-3 SD, kakak fasilitator GenBI menyiapkan bilah bambu yang sudah diserut halus terlebih dahulu agar jari-jari anak aman dan tidak tertusuk serat bambu.',
+      teacherTip: 'Untuk siswa yang masih kecil, kakak fasilitator GenBI menyiapkan bilah bambu yang sudah diserut halus terlebih dahulu agar jari-jari anak aman dan tidak tertusuk serat bambu.',
       audioText: 'Langkah pertama: Siapkan bilah-bilah bambu yang sudah dipotong rapi dan diserut halus. Pastikan bilah bambu bersih dan lentur ya adik-adik.',
       svg: (
         <svg viewBox="0 0 200 200" className="w-full h-full drop-shadow-md">

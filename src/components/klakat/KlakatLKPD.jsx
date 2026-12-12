@@ -5,6 +5,7 @@ import {
   Bookmark 
 } from 'lucide-react';
 import { sound } from '../../utils/sound';
+import logoGenbi from '../../assets/logo-genbi-undiksha.jpg';
 
 export default function KlakatLKPD() {
   const handlePrintLKPD = () => {
@@ -31,7 +32,7 @@ export default function KlakatLKPD() {
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              Dirancang khusus untuk pembelajaran aktif siswa Kelas 1 - 6 SD (Fase A, B & C). Siap cetak langsung di Halaman 1 tanpa jeda halaman kosong!
+              Dirancang khusus untuk pembelajaran aktif siswa Sekolah Dasar. Siap cetak langsung di Halaman 1 tanpa jeda halaman kosong!
             </p>
           </div>
 
@@ -60,10 +61,10 @@ export default function KlakatLKPD() {
         >
           {/* LKPD Header */}
           <div className="border-b-2 border-slate-800 pb-4 space-y-2">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-4">
               <div>
                 <h3 className="text-xs font-black tracking-widest uppercase text-amber-800">
-                  PROGRAM GENBI MENGAJAR • BANK INDONESIA
+                  PROGRAM GENBI MENGAJAR • KOMISARIAT UNDIKSHA • BANK INDONESIA
                 </h3>
                 <h2 className="text-2xl font-black text-slate-900 tracking-tight">
                   LEMBAR KERJA PESERTA DIDIK (LKPD)
@@ -72,27 +73,24 @@ export default function KlakatLKPD() {
                   Materi: Kriya Anyaman Bambu Bali - Klakat (Kisi 4x4 & Silang X)
                 </p>
               </div>
-              <div className="text-right">
-                <span className="px-3 py-1 bg-amber-100 text-amber-800 font-black text-xs rounded-full border border-amber-300">
-                  Kelas 1 - 6 SD
-                </span>
-                <p className="text-[10px] text-slate-400 mt-1">Fase A, B & C</p>
+              <div className="w-16 h-16 rounded-2xl bg-white border border-slate-200 p-1 shadow-sm flex-shrink-0 flex items-center justify-center">
+                <img
+                  src={logoGenbi}
+                  alt="Logo GenBI Undiksha"
+                  className="w-full h-full object-contain"
+                />
               </div>
             </div>
 
-            {/* Student ID Fill-in Table */}
-            <div className="grid grid-cols-3 gap-3 pt-3 text-xs">
+            {/* Student ID Fill-in Table (Tanpa Kelas) */}
+            <div className="grid grid-cols-2 gap-3 pt-3 text-xs">
               <div className="p-2 border border-slate-300 rounded-lg">
                 <span className="text-slate-400 block text-[10px]">Nama Lengkap Siswa:</span>
-                <span className="font-bold text-slate-700">...................................................</span>
-              </div>
-              <div className="p-2 border border-slate-300 rounded-lg">
-                <span className="text-slate-400 block text-[10px]">Kelas / No. Absen:</span>
-                <span className="font-bold text-slate-700">................... / ...........</span>
+                <span className="font-bold text-slate-700">......................................................................</span>
               </div>
               <div className="p-2 border border-slate-300 rounded-lg">
                 <span className="text-slate-400 block text-[10px]">Hari & Tanggal:</span>
-                <span className="font-bold text-slate-700">...................................................</span>
+                <span className="font-bold text-slate-700">......................................................................</span>
               </div>
             </div>
           </div>

@@ -12,11 +12,12 @@ import {
   Crosshair
 } from 'lucide-react';
 import { sound, speakText, stopSpeech } from '../../utils/sound';
+import logoGenbi from '../../assets/logo-genbi-undiksha.jpg';
 
 export default function KlakatHero({ setActiveTab }) {
   const [isSpeaking, setIsSpeaking] = useState(false);
 
-  const greeting = "Halo adik-adik hebat kelas 1 sampai 6 SD! Kenalkan, ini media ajar Klakat khas Bali. Cara membuatnya unik: kita buat tanda silang huruf X dulu dari dua bilah bambu, lalu taruh satu bambu horizontal di belakang silang itu, barulah kita anyam kotak-kotaknya menjadi kisi empat kali empat. Yuk, kita pelajari bersama!";
+  const greeting = "Halo adik-adik hebat! Kenalkan, ini media ajar Klakat khas Bali. Cara membuatnya unik: kita buat tanda silang huruf X dulu dari dua bilah bambu, lalu taruh satu bambu horizontal di belakang silang itu, barulah kita anyam kotak-kotaknya menjadi kisi empat kali empat. Yuk, kita pelajari bersama!";
 
   const handleSpeak = () => {
     sound.playPop();
@@ -67,9 +68,13 @@ export default function KlakatHero({ setActiveTab }) {
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Text */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-extrabold text-amber-200">
-              <Sparkles className="w-4 h-4 text-amber-300" />
-              Program GenBI Mengajar • Kriya Anyaman Bambu Bali (Kelas 1 - 6 SD)
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-extrabold text-amber-200">
+              <img
+                src={logoGenbi}
+                alt="GenBI Undiksha"
+                className="w-6 h-6 rounded-full bg-white object-contain p-0.5 shadow-sm"
+              />
+              Program GenBI Mengajar • Komisariat Undiksha
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">

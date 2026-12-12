@@ -14,6 +14,7 @@ import {
   Trees
 } from 'lucide-react';
 import { sound } from '../utils/sound';
+import logoGenbi from '../assets/logo-genbi-undiksha.jpg';
 
 export default function Navbar({ activeTab, setActiveTab, isSoundOn, setIsSoundOn, onSwitchToKlakat }) {
   const tabs = [
@@ -50,9 +51,13 @@ export default function Navbar({ activeTab, setActiveTab, isSoundOn, setIsSoundO
             onClick={() => handleTabClick('beranda')}
             className="flex items-center gap-3 cursor-pointer group"
           >
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-lime-400 p-0.5 shadow-md shadow-emerald-200 group-hover:scale-105 transition-transform">
-              <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center">
-                <Palmtree className="w-6 h-6 text-emerald-600 animate-bounce-slow" />
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-lime-400 p-0.5 shadow-md shadow-emerald-200 group-hover:scale-105 transition-transform flex-shrink-0">
+              <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center overflow-hidden p-0.5">
+                <img
+                  src={logoGenbi}
+                  alt="Logo GenBI Undiksha"
+                  className="w-full h-full object-contain rounded-[11px]"
+                />
               </div>
             </div>
             <div>
@@ -65,7 +70,7 @@ export default function Navbar({ activeTab, setActiveTab, isSoundOn, setIsSoundO
                 </span>
               </div>
               <p className="text-xs font-semibold text-slate-400">
-                GenBI Mengajar • Edukasi Budaya Bali (Kelas 1 - 6 SD)
+                GenBI Mengajar • Komisariat Undiksha • Edukasi Budaya Bali
               </p>
             </div>
           </div>

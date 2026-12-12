@@ -24,7 +24,7 @@ export default function Tutorial({ setActiveTab }) {
       title: 'Belah Janur & Hilangkan Lidi',
       subtitle: 'Persiapan 1 Helai Daun Janur Lentur',
       desc: 'Ambil 1 pelepah daun kelapa muda (busung). Belah daun dari lidinya dengan hati-hati. Kita hanya memerlukan 1 helai daun janur panjang yang utuh dan lentur tanpa lidi.',
-      teacherTip: 'Untuk anak kelas 1-3 SD, guru/pendamping disarankan membantu membuang lidi terlebih dahulu agar aman dan janur tidak mudah sobek.',
+      teacherTip: 'Untuk siswa yang masih kecil, guru/pendamping disarankan membantu membuang lidi terlebih dahulu agar aman dan janur tidak mudah sobek.',
       audioText: 'Langkah pertama: Belah daun janur dari lidinya dengan hati-hati. Pastikan kamu memiliki satu helai daun kelapa yang lentur dan utuh.',
       svg: (
         <svg viewBox="0 0 200 200" className="w-full h-full drop-shadow-md">
@@ -62,7 +62,7 @@ export default function Tutorial({ setActiveTab }) {
       title: 'Anyam Baris Pertama (Atas - Bawah - Atas - Bawah)',
       subtitle: 'Mulai Menyelipkan Baris Horizontal Melintasi 4 Kolom',
       desc: 'Ambil bagian janur satu lagi dengan tangan kanan. Selipkan secara mendatar melewati 4 kolom: masuk ke ATAS kolom ke-1, di BAWAH kolom ke-2, ke ATAS kolom ke-3, dan di BAWAH kolom ke-4.',
-      teacherTip: 'Ajak siswa menyanyikan rima: "Atas - Bawah - Atas - Bawah" secara berulang-ulang agar mudah dihafal oleh siswa Fase A dan B.',
+      teacherTip: 'Ajak siswa menyanyikan rima: "Atas - Bawah - Atas - Bawah" secara berulang-ulang agar mudah dihafal bersama-sama.',
       audioText: 'Langkah ketiga: Selipkan janur mendatar melintasi empat kolom dengan rumus selang-seling: atas, bawah, atas, bawah.',
       svg: (
         <svg viewBox="0 0 200 200" className="w-full h-full drop-shadow-md">
@@ -212,7 +212,7 @@ export default function Tutorial({ setActiveTab }) {
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Panduan 6 langkah praktis menganyam Tipat Sirikan 16 kotak untuk siswa Kelas 1 - 6 SD.
+            Panduan 6 langkah praktis menganyam Tipat Sirikan 16 kotak untuk siswa Sekolah Dasar.
           </p>
         </div>
 

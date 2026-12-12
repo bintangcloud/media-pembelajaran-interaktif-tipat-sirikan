@@ -13,11 +13,12 @@ import {
   Printer
 } from 'lucide-react';
 import { sound, speakText, stopSpeech } from '../utils/sound';
+import logoGenbi from '../assets/logo-genbi-undiksha.jpg';
 
 export default function Hero({ setActiveTab }) {
   const [isSpeaking, setIsSpeaking] = useState(false);
 
-  const bliGreeting = "Halo adik-adik hebat kelas 1 sampai 6 SD! Kenalkan, aku Bli Janur! Mari bersama-sama kita belajar menganyam Tipat Sirikan khas Bali dengan pola anyaman Sasak 4 kali 4 yang menghasilkan 16 kotak rapi. Tipat ini unik karena dibuat dari satu helai janur utuh, dan berasnya dimasukkan lewat celah di pojok kiri atas. Yuk, kita mulai petualangan seru ini!";
+  const bliGreeting = "Halo adik-adik hebat! Kenalkan, aku Bli Janur! Mari bersama-sama kita belajar menganyam Tipat Sirikan khas Bali dengan pola anyaman Sasak 4 kali 4 yang menghasilkan 16 kotak rapi. Tipat ini unik karena dibuat dari satu helai janur utuh, dan berasnya dimasukkan lewat celah di pojok kiri atas. Yuk, kita mulai petualangan seru ini!";
 
   const handleSpeak = () => {
     sound.playPop();
@@ -68,9 +69,13 @@ export default function Hero({ setActiveTab }) {
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Text */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-extrabold text-amber-200">
-              <Sparkles className="w-4 h-4 text-amber-300" />
-              Program GenBI Mengajar • Kurikulum Merdeka (Kelas 1 - 6 SD)
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-extrabold text-amber-200">
+              <img
+                src={logoGenbi}
+                alt="GenBI Undiksha"
+                className="w-6 h-6 rounded-full bg-white object-contain p-0.5 shadow-sm"
+              />
+              Program GenBI Mengajar • Komisariat Undiksha
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">

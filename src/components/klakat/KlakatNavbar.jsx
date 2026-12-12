@@ -13,6 +13,7 @@ import {
   ArrowLeftRight 
 } from 'lucide-react';
 import { sound } from '../../utils/sound';
+import logoGenbi from '../../assets/logo-genbi-undiksha.jpg';
 
 export default function KlakatNavbar({ activeTab, setActiveTab, isSoundOn, setIsSoundOn, onSwitchToTipat }) {
   const tabs = [
@@ -49,9 +50,13 @@ export default function KlakatNavbar({ activeTab, setActiveTab, isSoundOn, setIs
             onClick={() => handleTabClick('beranda')}
             className="flex items-center gap-3 cursor-pointer group"
           >
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-600 via-amber-700 to-yellow-500 p-0.5 shadow-md shadow-amber-200 group-hover:scale-105 transition-transform">
-              <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center">
-                <Trees className="w-6 h-6 text-amber-800" />
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-600 via-amber-700 to-yellow-500 p-0.5 shadow-md shadow-amber-200 group-hover:scale-105 transition-transform flex-shrink-0">
+              <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center overflow-hidden p-0.5">
+                <img
+                  src={logoGenbi}
+                  alt="Logo GenBI Undiksha"
+                  className="w-full h-full object-contain rounded-[11px]"
+                />
               </div>
             </div>
             <div>
@@ -64,7 +69,7 @@ export default function KlakatNavbar({ activeTab, setActiveTab, isSoundOn, setIs
                 </span>
               </div>
               <p className="text-xs font-semibold text-slate-400">
-                GenBI Mengajar • Kriya Anyaman Bambu Bali (Kelas 1 - 6 SD)
+                GenBI Mengajar • Komisariat Undiksha • Kriya Anyaman Bambu Bali
               </p>
             </div>
           </div>

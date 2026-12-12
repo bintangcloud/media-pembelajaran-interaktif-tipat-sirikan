@@ -11,12 +11,12 @@ import {
   Clock 
 } from 'lucide-react';
 import { sound } from '../../utils/sound';
+import logoGenbi from '../../assets/logo-genbi-undiksha.jpg';
 
 export default function KlakatCertificate({ quizScore }) {
   // Student Data State
   const [studentName, setStudentName] = useState('Ni Luh Putu Ayu Saraswati');
   const [schoolName, setSchoolName] = useState('SD Negeri 2 Singaraja');
-  const [gradeLevel, setGradeLevel] = useState('Kelas 5 SD (Fase C)');
 
   // Signatories & Date State
   const [educatorName, setEducatorName] = useState('Kadek Dwi Permana, S.Pd.');
@@ -85,7 +85,7 @@ export default function KlakatCertificate({ quizScore }) {
             <User className="w-4 h-4 text-amber-600" />
             1. Data Siswa Penerima Sertifikat
           </h4>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">
                 Nama Lengkap Siswa:
@@ -116,24 +116,6 @@ export default function KlakatCertificate({ quizScore }) {
                   className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400"
                 />
               </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                Tingkat Kelas:
-              </label>
-              <select
-                value={gradeLevel}
-                onChange={(e) => setGradeLevel(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400 bg-white"
-              >
-                <option value="Kelas 1 SD (Fase A)">Kelas 1 SD (Fase A)</option>
-                <option value="Kelas 2 SD (Fase A)">Kelas 2 SD (Fase A)</option>
-                <option value="Kelas 3 SD (Fase B)">Kelas 3 SD (Fase B)</option>
-                <option value="Kelas 4 SD (Fase B)">Kelas 4 SD (Fase B)</option>
-                <option value="Kelas 5 SD (Fase C)">Kelas 5 SD (Fase C)</option>
-                <option value="Kelas 6 SD (Fase C)">Kelas 6 SD (Fase C)</option>
-              </select>
             </div>
           </div>
         </div>
@@ -270,12 +252,16 @@ export default function KlakatCertificate({ quizScore }) {
           {/* Top Header Badge */}
           <div className="relative z-10 text-center space-y-2 pt-2">
             <div className="flex items-center justify-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-700 text-white flex items-center justify-center shadow-md">
-                <Trees className="w-6 h-6" />
+              <div className="w-14 h-14 rounded-2xl bg-white border border-amber-300 flex items-center justify-center shadow-md overflow-hidden p-1">
+                <img
+                  src={logoGenbi}
+                  alt="Logo GenBI Undiksha"
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div className="text-left">
                 <h4 className="text-xs font-black tracking-widest uppercase text-amber-900">
-                  GenBI Mengajar • Bank Indonesia
+                  GenBI Mengajar • Komisariat Undiksha • Bank Indonesia
                 </h4>
                 <p className="text-[10px] font-bold text-slate-400">
                   Penguatan Karakter & Kriya Anyaman Bambu Tradisi Bali
@@ -309,7 +295,7 @@ export default function KlakatCertificate({ quizScore }) {
             </div>
 
             <p className="text-xs font-bold text-slate-600">
-              {schoolName} • {gradeLevel}
+              {schoolName}
             </p>
 
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed max-w-2xl mx-auto font-medium">
